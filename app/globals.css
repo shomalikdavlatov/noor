@@ -1,42 +1,817 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Noor Educational Platform - Design System */
+
+/* ========================================
+   CSS Reset & Base Styles
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   Design Tokens - Color Palette
+   ======================================== */
+
+:root {
+  /* Uzbek Cultural Colors - Inspired by Registan Square and Samarkand Tilework */
+  
+  /* Primary Colors - Deep Ultramarine Blue (Traditional Uzbek Blue) */
+  --color-primary: hsl(217, 91%, 60%);
+  --color-primary-light: hsl(217, 91%, 75%);
+  --color-primary-dark: hsl(217, 91%, 35%);
+  --color-primary-darker: hsl(217, 91%, 25%);
+  
+  /* Secondary Colors - Turquoise (Central Asian Ceramic) */
+  --color-secondary: hsl(187, 85%, 43%);
+  --color-secondary-light: hsl(187, 85%, 60%);
+  --color-secondary-dark: hsl(187, 85%, 30%);
+  
+  /* Accent Colors - Uzbek Palette */
+  --color-accent-gold: hsl(38, 92%, 50%);
+  --color-accent-gold-light: hsl(38, 92%, 65%);
+  --color-accent-gold-dark: hsl(38, 92%, 35%);
+  
+  --color-accent-terracotta: hsl(14, 85%, 55%);
+  --color-accent-terracotta-light: hsl(14, 85%, 70%);
+  --color-accent-terracotta-dark: hsl(14, 85%, 40%);
+  
+  --color-accent-emerald: hsl(160, 84%, 39%);
+  --color-accent-purple: hsl(271, 76%, 53%);
+  
+  /* Neutral Colors - Cream and Ivory Tones */
+  --color-bg-primary: hsl(45, 100%, 98%);
+  --color-bg-secondary: hsl(45, 60%, 96%);
+  --color-bg-tertiary: hsl(45, 40%, 94%);
+  --color-bg-elevated: hsl(0, 0%, 100%);
+  --color-bg-ornament: hsl(45, 80%, 92%);
+  
+  --color-text-primary: hsl(217, 40%, 15%);
+  --color-text-secondary: hsl(217, 20%, 35%);
+  --color-text-tertiary: hsl(217, 15%, 55%);
+  --color-text-inverse: hsl(0, 0%, 100%);
+  
+  /* Border Colors - Ornamental */
+  --color-border-light: hsl(38, 30%, 85%);
+  --color-border-medium: hsl(38, 40%, 70%);
+  --color-border-dark: hsl(38, 50%, 55%);
+  --color-border-ornament: hsl(38, 92%, 50%);
+  
+  /* Status Colors */
+  --color-success: hsl(160, 84%, 39%);
+  --color-warning: hsl(38, 92%, 50%);
+  --color-error: hsl(0, 84%, 60%);
+  --color-info: hsl(187, 85%, 43%);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  
+  /* Typography */
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+  
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  
+  /* Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-fixed: 1200;
+  --z-modal-backdrop: 1300;
+  --z-modal: 1400;
+  --z-popover: 1500;
+  --z-tooltip: 1600;
+  
+  /* Uzbek Ornamental Design */
+  --ornament-border-width: 12px;
+  --ornament-corner-size: 80px;
+  --pattern-opacity: 0.15;
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --color-bg-primary: hsl(220, 20%, 10%);
+  --color-bg-secondary: hsl(220, 20%, 14%);
+  --color-bg-tertiary: hsl(220, 15%, 18%);
+  --color-bg-elevated: hsl(220, 20%, 16%);
+  
+  --color-text-primary: hsl(0, 0%, 95%);
+  --color-text-secondary: hsl(220, 10%, 70%);
+  --color-text-tertiary: hsl(220, 10%, 50%);
+  --color-text-inverse: hsl(220, 20%, 10%);
+  
+  --color-border-light: hsl(220, 15%, 25%);
+  --color-border-medium: hsl(220, 15%, 35%);
+  --color-border-dark: hsl(220, 15%, 45%);
+}
+
+/* High Contrast Mode for Accessibility */
+[data-contrast="high"] {
+  --color-text-primary: hsl(0, 0%, 0%);
+  --color-bg-primary: hsl(0, 0%, 100%);
+  --color-border-dark: hsl(0, 0%, 0%);
+}
+
+/* ========================================
+   Typography
+   ======================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-base); }
+
+p {
+  margin-bottom: var(--space-4);
 }
 
 a {
-  color: inherit;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ========================================
+   Button Styles
+   ======================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: var(--font-body);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--color-accent-gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('/uzbek-pattern.png');
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-medium);
+}
+
+.btn-secondary:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-border-dark);
+}
+
+.btn-success {
+  background: var(--color-success);
+  color: white;
+}
+
+.btn-danger {
+  background: var(--color-error);
+  color: white;
+}
+
+.btn-lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--font-size-lg);
+}
+
+.btn-sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+/* ========================================
+   Card Styles
+   ======================================== */
+
+.card {
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border-light);
+  transition: all var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.card-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.card-body {
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Form Styles
+   ======================================== */
+
+.form-group {
+  margin-bottom: var(--space-6);
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--font-size-base);
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  border: 2px solid var(--color-border-medium);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px hsla(220, 90%, 56%, 0.1);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-error {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-2);
+}
+
+/* ========================================
+   Layout Utilities
+   ======================================== */
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.container-fluid {
+  width: 100%;
+  padding: 0 var(--space-6);
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ========================================
+   Animation Utilities
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-base) ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ========================================
+   Accessibility Utilities
+   ======================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Skip to main content link */
+
+
+/* ========================================
+   Enhanced Accessibility Styles
+   ======================================== */
+
+/* Enhanced focus indicators for keyboard navigation */
+*:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Reduced motion support for users with motion sensitivity */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border-light: hsl(0, 0%, 40%);
+    --color-border-medium: hsl(0, 0%, 30%);
+    --color-border-dark: hsl(0, 0%, 20%);
+  }
+  
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    border-width: 2px;
+  }
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus visible utility */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 768px) {
   html {
-    color-scheme: dark;
+    font-size: 14px;
+  }
+  
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: var(--font-size-3xl); }
+  h2 { font-size: var(--font-size-2xl); }
+  h3 { font-size: var(--font-size-xl); }
+}
+
+/* ========================================
+   Uzbek Ornamental Utilities
+   ======================================== */
+
+/* Ornamental Border - Full */
+.uzbek-border {
+  border: var(--ornament-border-width) solid var(--color-border-ornament);
+  border-image: url('/uzbek-border.png') 30 round;
+  position: relative;
+}
+
+/* Ornamental Border - Top Only */
+.uzbek-border-top {
+  border-top: 8px solid var(--color-border-ornament);
+  border-image: url('/uzbek-border.png') 30 stretch;
+  border-image-slice: 30 0 0 0;
+}
+
+/* Ornamental Border - Bottom Only */
+.uzbek-border-bottom {
+  border-bottom: 8px solid var(--color-border-ornament);
+  border-image: url('/uzbek-border.png') 30 stretch;
+  border-image-slice: 0 0 30 0;
+}
+
+/* Corner Ornaments */
+.uzbek-corners::before,
+.uzbek-corners::after {
+  content: '';
+  position: absolute;
+  width: var(--ornament-corner-size);
+  height: var(--ornament-corner-size);
+  background-image: url('/uzbek-corner.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.uzbek-corners::before {
+  top: -5px;
+  left: -5px;
+  transform: rotate(0deg);
+}
+
+.uzbek-corners::after {
+  top: -5px;
+  right: -5px;
+  transform: rotate(90deg);
+}
+
+/* Bottom corners using pseudo-element on child */
+.uzbek-corners-all {
+  position: relative;
+}
+
+.uzbek-corners-all::before,
+.uzbek-corners-all::after {
+  content: '';
+  position: absolute;
+  width: var(--ornament-corner-size);
+  height: var(--ornament-corner-size);
+  background-image: url('/uzbek-corner.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.uzbek-corners-all::before {
+  top: -5px;
+  left: -5px;
+  transform: rotate(0deg);
+}
+
+.uzbek-corners-all::after {
+  top: -5px;
+  right: -5px;
+  transform: rotate(90deg);
+}
+
+/* Pattern Background */
+.uzbek-pattern-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.uzbek-pattern-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/uzbek-pattern.png');
+  background-size: 300px 300px;
+  opacity: var(--pattern-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Geometric Pattern Overlay */
+.uzbek-geometric {
+  background: 
+    linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  position: relative;
+}
+
+.uzbek-geometric::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/uzbek-pattern.png');
+  background-size: 400px 400px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Ornamental Divider */
+.uzbek-divider {
+  height: 8px;
+  background: url('/uzbek-border.png') repeat-x center;
+  background-size: auto 8px;
+  margin: var(--space-8) 0;
+}
+
+/* Gold Accent Border */
+.gold-accent-border {
+  border: 3px solid var(--color-accent-gold);
+  box-shadow: 
+    0 0 20px rgba(245, 158, 11, 0.3),
+    inset 0 0 20px rgba(245, 158, 11, 0.1);
+}
+
+/* Turquoise Glow */
+.turquoise-glow {
+  box-shadow: 
+    0 0 30px rgba(6, 182, 212, 0.4),
+    0 10px 40px rgba(6, 182, 212, 0.2);
+}
+
+/* Islamic Star Pattern (CSS-only geometric) */
+.islamic-star {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.islamic-star::before,
+.islamic-star::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--color-accent-gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.islamic-star::after {
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+/* Ornamental Card Enhancement */
+.card.uzbek-card {
+  background: linear-gradient(135deg, 
+    var(--color-bg-elevated) 0%, 
+    var(--color-bg-ornament) 100%);
+  border: 3px solid var(--color-accent-gold);
+  position: relative;
+  overflow: visible;
+}
+
+.card.uzbek-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/uzbek-pattern.png');
+  background-size: 200px 200px;
+  opacity: 0.08;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none !important;
   }
 }
